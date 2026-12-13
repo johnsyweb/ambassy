@@ -14,10 +14,12 @@ const {
 const requireD3 = createRequire(path.join(__dirname, "../package.json"));
 const { geoVoronoi } = requireD3("d3-geo-voronoi");
 
+// Jakes Point parkrun closed permanently on 28 Oct 2026; Marina is the nearest
+// remaining southern WA neighbour that still stresses Baxter's coastal cell.
 const BAXTER = "Baxter";
 const SUNRISE_BEACH = "Sunrise Beach";
-const JAKES_POINT = "Jakes Point";
-const ALLOCATED = [BAXTER, SUNRISE_BEACH, JAKES_POINT];
+const MARINA = "Marina";
+const ALLOCATED = [BAXTER, SUNRISE_BEACH, MARINA];
 
 function assert(condition, message) {
   if (!condition) {
@@ -61,37 +63,39 @@ async function main() {
   });
 
   const rings = computeVisibleTerritoryRings(sites, geoVoronoi);
-  assert(rings.length >= 2, "expected at least Jakes Point and Sunrise Beach territory rings");
+  assert(
+    rings.length >= 2,
+    "expected at least Marina and Sunrise Beach territory rings",
+  );
 
   const baxterRing = rings.find((ring) => ring.id === BAXTER);
-  const jakesRing = rings.find((ring) => ring.id === JAKES_POINT);
+  const marinaRing = rings.find((ring) => ring.id === MARINA);
   const sunriseRing = rings.find((ring) => ring.id === SUNRISE_BEACH);
 
-  assert(jakesRing, "expected Jakes Point REA territory ring");
+  assert(marinaRing, "expected Marina REA territory ring");
   assert(sunriseRing, "expected Sunrise Beach REA territory ring");
   assert(baxterRing, "expected Baxter REA territory ring");
 
   const [baxterLng, baxterLat] = eventDetails.get(BAXTER).geometry.coordinates;
   const [sunriseLng, sunriseLat] =
     eventDetails.get(SUNRISE_BEACH).geometry.coordinates;
-  const [jakesLng, jakesLat] =
-    eventDetails.get(JAKES_POINT).geometry.coordinates;
+  const [marinaLng, marinaLat] = eventDetails.get(MARINA).geometry.coordinates;
 
   assert(
-    pointInTerritoryRing(jakesLng, jakesLat, jakesRing.ring),
-    "expected Jakes Point territory to envelope its event site",
+    pointInTerritoryRing(marinaLng, marinaLat, marinaRing.ring),
+    "expected Marina territory to envelope its event site",
   );
   assert(
     pointInTerritoryRing(sunriseLng, sunriseLat, sunriseRing.ring),
     "expected Sunrise Beach territory to envelope its event site",
   );
   assert(
-    !pointInTerritoryRing(sunriseLng, sunriseLat, jakesRing.ring),
-    "expected Sunrise Beach to lie outside Jakes Point territory",
+    !pointInTerritoryRing(sunriseLng, sunriseLat, marinaRing.ring),
+    "expected Sunrise Beach to lie outside Marina territory",
   );
   assert(
-    !pointInTerritoryRing(jakesLng, jakesLat, sunriseRing.ring),
-    "expected Jakes Point to lie outside Sunrise Beach territory",
+    !pointInTerritoryRing(marinaLng, marinaLat, sunriseRing.ring),
+    "expected Marina to lie outside Sunrise Beach territory",
   );
 
   assert(
@@ -103,8 +107,8 @@ async function main() {
     "expected Sunrise Beach to lie outside Baxter territory",
   );
   assert(
-    !pointInTerritoryRing(jakesLng, jakesLat, baxterRing.ring),
-    "expected Jakes Point to lie outside Baxter territory",
+    !pointInTerritoryRing(marinaLng, marinaLat, baxterRing.ring),
+    "expected Marina to lie outside Baxter territory",
   );
 
   let dualOccupancyPoints = 0;
@@ -115,7 +119,7 @@ async function main() {
     longitude += gridStepDegrees
   ) {
     for (
-      let latitude = -28;
+      let latitude = -32;
       latitude <= -20;
       latitude += gridStepDegrees
     ) {
@@ -130,7 +134,7 @@ async function main() {
 
   assert(
     dualOccupancyPoints === 0,
-    `expected no interior overlap between Baxter, Sunrise Beach, and Jakes Point (${dualOccupancyPoints} dual-occupancy points)`,
+    `expected no interior overlap between Baxter, Sunrise Beach, and Marina (${dualOccupancyPoints} dual-occupancy points)`,
   );
 
   console.log("PASS: Baxter global Voronoi regression");

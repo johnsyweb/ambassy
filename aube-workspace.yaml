@@ -11,7 +11,17 @@ overrides:
   http-proxy-middleware: ">=3.0.6"
   handlebars: ">=4.7.10"
   shell-quote: ">=1.11.0"
+  css-what: ">=8.1.0"
+  glob: ">=14.0.6"
+  minimatch: ">=11.0.8"
 # Security patches younger than the cooling window (remove once aged in).
 minimumReleaseAgeExclude:
   - handlebars
   - shell-quote
+# chromium-bidi moved from GitHub Actions OIDC (trusted publisher) to
+# chrome-devtools-npm@google.com with registry signatures only. aube does not
+# count those as trust evidence, so Chrome-for-Testing version lines (157+)
+# fail trustPolicy=no-downgrade. Bare name: Chrome-style prereleases keep
+# changing and cannot be matched with a durable semver range. Reviewed 2026-12.
+trustPolicyExclude:
+  - chromium-bidi

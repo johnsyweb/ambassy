@@ -11,9 +11,10 @@ Single workflow for validation, build, and deployment with caching and paralleli
 0. **verify-workflows** checks that every `uses:` reference in `.github/workflows/` is pinned to a 40-character commit SHA that exists on GitHub (`./script/verify-github-action-pins`). This job uses only `actions/checkout` (no cache) so invalid pins fail fast.
 1. **lint**, **test**, and **audit** run in parallel (each calls `./script/…` after `./script/ci-install`).
 2. **build** runs after all three pass; uploads `dist` artifact (retention 1 day).
-3. **map-dom-budget** smoke test runs after build (`./script/smoke`).
-4. **release** (on qualifying pushes to `main`) runs semantic-release, `./script/screenshots`, and `./script/build`.
-5. **deploy-pages-*** jobs deploy `dist` to GitHub Pages.
+3. **renovate-verify** (non-`renovate/**` PRs only) succeeds after **build** so the `require-ci-clean-build` ruleset is satisfied; on Renovate branches, **aube-lock** publishes this check instead.
+4. **map-dom-budget** smoke test runs after build (`./script/smoke`).
+5. **release** (on qualifying pushes to `main`) runs semantic-release, `./script/screenshots`, and `./script/build`.
+6. **deploy-pages-*** jobs deploy `dist` to GitHub Pages.
 
 ### Tool versions and caching
 
@@ -40,7 +41,7 @@ When adding or bumping an action:
 2. Update the workflow with `owner/repo@<sha> # vX.Y.Z`.
 3. Run `mise run verify-action-pins` (also included in `mise run cibuild`).
 
-[Renovate](https://docs.renovatebot.com/) (via [johnsyweb/renovate-config](https://github.com/johnsyweb/renovate-config)) opens dependency PRs on the shared Friday schedule and automerges when checks are green. The `aube-lock` workflow regenerates `aube-lock.yaml` on `renovate/**`, runs `./script/cibuild`, and publishes Check Runs on the final HEAD (no GitHub App). Renovate app membership is declared in [johnsyweb/github-infra](https://github.com/johnsyweb/github-infra). See [ADR 0011](../../docs/adr/0011-renovate-for-dependency-updates.md).
+[Renovate](https://docs.renovatebot.com/) (via [johnsyweb/renovate-config](https://github.com/johnsyweb/renovate-config)) opens dependency PRs on the shared Friday schedule and automerges when checks are green. The `aube-lock` workflow regenerates `aube-lock.yaml` on `renovate/**`, runs `./script/cibuild`, and publishes Check Runs (including `renovate-verify`) on the final HEAD (no GitHub App). The `require-ci-clean-build` ruleset requires `renovate-verify` and `build`; non-Renovate PRs get `renovate-verify` from **ci-cd** after **build**. Renovate app membership is declared in [johnsyweb/github-infra](https://github.com/johnsyweb/github-infra). See [ADR 0011](../../docs/adr/0011-renovate-for-dependency-updates.md).
 
 ### Concurrency
 
