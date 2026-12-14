@@ -28,7 +28,7 @@ Domain terms: **App version**, **Changelog** in `CONTEXT.md`.
 
 ## Consequences
 
-- CI needs `contents: write` for semantic-release commits and tags.
+- CI needs `contents: write` for GitHub Releases / API calls; changelog commits to `main` push over SSH with the `semantic-release` write deploy key (`RELEASE_DEPLOY_KEY`) because `GITHUB_TOKEN` cannot bypass `require-ci-clean-build`.
 - `map-dom-budget` still gates deploy; release job rebuilds with screenshots before upload.
 - Contributors must use conventional commit messages (`feat:`, `fix:`, etc.).
 - README documents the release workflow.
