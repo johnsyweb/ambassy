@@ -1,3 +1,9 @@
+## [1.8.3](https://github.com/johnsyweb/ambassy/compare/v1.8.2...v1.8.3) (2026-12-14)
+
+### Bug Fixes
+
+* **ci:** install Puppeteer Chrome without apt-key ([6a743e6](https://github.com/johnsyweb/ambassy/commit/6a743e69756140db889743765c26090e92792a50))
+
 ## [1.8.2](https://github.com/johnsyweb/ambassy/compare/v1.8.1...v1.8.2) (2026-12-14)
 
 ### Bug Fixes
