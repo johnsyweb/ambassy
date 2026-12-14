@@ -78,6 +78,8 @@ Merges to `main` use [semantic-release](https://semantic-release.gitbook.io/) wi
 
 On each code release, CI generates `CHANGELOG.md`, bumps `package.json`, tags `vX.Y.Z`, publishes a GitHub Release, rebuilds with the new version injected into the footer, and deploys to GitHub Pages. The footer version links to that tag’s changelog. Docs-only changes (`docs/`, `specs/`, `CONTEXT.md`, `README.md`, `.github/`) skip versioning but still redeploy Pages.
 
+`main` requires green `renovate-verify` and `build` checks ([johnsyweb/github-infra](https://github.com/johnsyweb/github-infra) ruleset). `GITHUB_TOKEN` cannot bypass that ruleset on this user-owned account, so the release job pushes changelog commits over SSH with the write deploy key titled `semantic-release` (Actions secret `RELEASE_DEPLOY_KEY`). Keep only that write key — every write deploy key inherits the bypass.
+
 You can also run release or deploy manually from the GitHub Actions tab (**CI/CD** workflow → **Run workflow** on `main`):
 
 - **release-and-deploy** — semantic-release (when commits warrant it), screenshots, and GitHub Pages deploy
