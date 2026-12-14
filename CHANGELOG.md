@@ -1,3 +1,13 @@
+## [1.8.2](https://github.com/johnsyweb/ambassy/compare/v1.8.1...v1.8.2) (2026-12-14)
+
+### Bug Fixes
+
+* **ci:** pin aube-lock so automerge waits for green ([62cc14d](https://github.com/johnsyweb/ambassy/commit/62cc14d223f7d2e891fd396f0b7febdb73f79ba0))
+* **ci:** publish renovate-verify for non-Renovate PRs ([b453982](https://github.com/johnsyweb/ambassy/commit/b45398255b1e8d5f7ca049074ba1ba95a1316e33))
+* **ci:** push semantic-release changelog commits over SSH ([cef4310](https://github.com/johnsyweb/ambassy/commit/cef43101f369f33e2ad6a071f2b43a001e48a69f))
+* **deps:** clear moderate aube audit findings ([395659b](https://github.com/johnsyweb/ambassy/commit/395659b1a9e88cb1d7a339eb16ff903255b21e0a))
+* **test:** replace closed Jakes Point in Baxter Voronoi regression ([1daaaa8](https://github.com/johnsyweb/ambassy/commit/1daaaa8811bb7b0ecaa947710fc06b6a726edb8f))
+
 ## [1.8.1](https://github.com/johnsyweb/ambassy/compare/v1.8.0...v1.8.1) (2026-10-12)
 
 
