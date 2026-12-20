@@ -1,3 +1,9 @@
+## [1.8.4](https://github.com/johnsyweb/ambassy/compare/v1.8.3...v1.8.4) (2026-12-20)
+
+### Bug Fixes
+
+* **seo:** shorten the meta and Open Graph descriptions to 150 characters ([0fade61](https://github.com/johnsyweb/ambassy/commit/0fade6164752b27f102fc01f8ccc0e5031339dae))
+
 ## [1.8.3](https://github.com/johnsyweb/ambassy/compare/v1.8.2...v1.8.3) (2026-12-14)
 
 ### Bug Fixes
