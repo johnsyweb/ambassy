@@ -1,3 +1,9 @@
+## [1.8.5](https://github.com/johnsyweb/ambassy/compare/v1.8.4...v1.8.5) (2026-12-21)
+
+### Bug Fixes
+
+* **deps:** override parse5 to 8.1.1 for GHSA-wp8c-jm64-5g84 ([1e3abf7](https://github.com/johnsyweb/ambassy/commit/1e3abf7d0a07c03f1ac4224ebbeee6928f9c1dff))
+
 ## [1.8.4](https://github.com/johnsyweb/ambassy/compare/v1.8.3...v1.8.4) (2026-12-20)
 
 ### Bug Fixes
