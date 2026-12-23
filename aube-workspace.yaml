@@ -6,6 +6,7 @@ allowBuilds:
   puppeteer: true
   unrs-resolver: true
 overrides:
+  domutils: ">=4.1.2"
   js-yaml: ">=4.2.0"
   uuid: ">=11.1.1"
   http-proxy-middleware: ">=3.0.6"
