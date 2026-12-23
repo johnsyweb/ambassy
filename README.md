@@ -380,3 +380,7 @@ The typical Speckit workflow follows these phases:
 5. **Implementation**: Generate working code
 
 For more information, see the [Speckit documentation](https://speckit.org/).
+
+## Dependency audit
+
+Dependencies are audited on every pull request and push to `main`, and weekly by the [`aube-audit`](.github/workflows/aube-audit.yml) workflow.
