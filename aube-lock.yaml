@@ -182,10 +182,10 @@ importers:
         version: 5.113.0(webpack-cli@7.3.3)
       webpack-cli:
         specifier: ^7.0.3
-        version: 7.3.3(js-yaml@5.6.0)(json5@2.2.3)(webpack@5.113.0)(webpack-dev-server@6.4.0)
+        version: 7.3.3(js-yaml@5.6.0)(json5@2.2.3)(webpack@5.113.0)(webpack-dev-server@6.4.1)
       webpack-dev-server:
         specifier: ^6.0.0
-        version: 6.4.0(webpack@5.113.0(webpack-cli@7.3.3))(webpack-cli@7.3.3)
+        version: 6.4.1(webpack@5.113.0(webpack-cli@7.3.3))(webpack-cli@7.3.3)
 
 packages:
 
@@ -2253,8 +2253,8 @@ packages:
   ee-first@1.1.1:
     resolution: {integrity: sha512-WMwm9LhRUo+WUaRN+vRuETqG89IgZphVSNkdFgeb6sS/E4OrDIN7t48CAewSHXc6C8lefD8KKfr5vY61brQlow==}
 
-  electron-to-chromium@1.5.510:
-    resolution: {integrity: sha512-v+4S/htY4lE6iVOmTR1aA+gi4K8GpZBwRD079gBMSqq1CdNzUcYSr4jzNjoAzRWpZCEMg+zUsPNHA8Xdts6e1A==}
+  electron-to-chromium@1.5.511:
+    resolution: {integrity: sha512-QNtMvwPwR+V6o22/rK59BeKI7BQSElZysdRb1jZUEYBMZ1B+5dGm2fVU2u0t0tyteFsu9oVTI41/M37GQpAWcA==}
 
   email-addresses@5.0.0:
     resolution: {integrity: sha512-4OIPYlA6JXqtVn8zpHpGiI7vE6EQOAg16aGnDMIAlZVinnoZ8208tW1hAbjWydgN/4PLTT9q+O1K6AH/vALJGw==}
@@ -4372,8 +4372,8 @@ packages:
     resolution: {integrity: sha512-o8qghlI8NZHU1lLPrpi2+Uq7abh4GGPpYANlalzWxyWteJOCsr/P+oPBA49TOLu5FTZO4d3F9MnWJfiMo4BkmA==}
     engines: {node: '>=18'}
 
-  watchpack@2.8.0:
-    resolution: {integrity: sha512-4FxpPce9Z1mlqDKSKJDmsFrnlkQnWW41Ne3AnLGV1jQFNgzp4YJOw78Em68PiuWVPIzyc/4NwjU556BImZCT3w==}
+  watchpack@2.8.1:
+    resolution: {integrity: sha512-mZ6sbis7A4vftGDR/uoFvAveEMnang//rKk2WB0B34GtXt+p6yMS7lx23s7BozLpFRPlvHoLhjgI6CXns7w5Pg==}
     engines: {node: '>=10.13.0'}
 
   web-worker@1.5.0:
@@ -4421,8 +4421,8 @@ packages:
       webpack:
         optional: true
 
-  webpack-dev-server@6.4.0:
-    resolution: {integrity: sha512-UEaFXSrSUEhWuAxYGTKOQmnuKaZzqP1VHGd7ke7gO2XRdu6CVcl1CxWyGom/E70GCwtNuEOtPkMaAjiTx9wRnw==}
+  webpack-dev-server@6.4.1:
+    resolution: {integrity: sha512-cycVsA9I8ngkyA53HP3kM9oHnOP6XCxkiiNHNI59IMqfrHjM8Y6FC+8n74fXAeC4uErs5+aZetho7Ii+6MBYvQ==}
     engines: {node: '>= 22.15.0'}
     hasBin: true
     peerDependencies:
@@ -6401,7 +6401,7 @@ snapshots:
     dependencies:
       baseline-browser-mapping: 2.11.44
       caniuse-lite: 1.0.30001834
-      electron-to-chromium: 1.5.510
+      electron-to-chromium: 1.5.511
       node-releases: 2.0.69
       update-browserslist-db: 1.4.0(browserslist@4.29.6)
 
@@ -6940,7 +6940,7 @@ snapshots:
 
   ee-first@1.1.1: {}
 
-  electron-to-chromium@1.5.510: {}
+  electron-to-chromium@1.5.511: {}
 
   email-addresses@5.0.0: {}
 
@@ -9266,7 +9266,7 @@ snapshots:
     dependencies:
       xml-name-validator: 5.0.0
 
-  watchpack@2.8.0:
+  watchpack@2.8.1:
     dependencies:
       graceful-fs: 4.2.12
 
@@ -9276,7 +9276,7 @@ snapshots:
 
   webidl-conversions@7.0.0: {}
 
-  webpack-cli@7.3.3(js-yaml@5.6.0)(json5@2.2.3)(webpack@5.113.0)(webpack-dev-server@6.4.0):
+  webpack-cli@7.3.3(js-yaml@5.6.0)(json5@2.2.3)(webpack@5.113.0)(webpack-dev-server@6.4.1):
     dependencies:
       '@discoveryjs/json-ext': 1.1.0
       commander: 14.0.3
@@ -9286,7 +9286,7 @@ snapshots:
       json5: 2.2.3
       rechoir: 1.0.0
       webpack: 5.113.0(webpack-cli@7.3.3)
-      webpack-dev-server: 6.4.0(webpack@5.113.0(webpack-cli@7.3.3))(webpack-cli@7.3.3)
+      webpack-dev-server: 6.4.1(webpack@5.113.0(webpack-cli@7.3.3))(webpack-cli@7.3.3)
       webpack-merge: 6.0.1
 
   webpack-dev-middleware@8.8.0(webpack@5.113.0(webpack-cli@7.3.3)):
@@ -9301,7 +9301,7 @@ snapshots:
       - bufferutil
       - utf-8-validate
 
-  webpack-dev-server@6.4.0(webpack@5.113.0(webpack-cli@7.3.3))(webpack-cli@7.3.3):
+  webpack-dev-server@6.4.1(webpack@5.113.0(webpack-cli@7.3.3))(webpack-cli@7.3.3):
     dependencies:
       '@types/connect-history-api-fallback': 1.5.4
       '@types/express': 5.0.6
@@ -9320,9 +9320,9 @@ snapshots:
       picomatch: 4.0.7
       schema-utils: 4.8.7(webpack@5.113.0(webpack-cli@7.3.3))
       serve-index: 1.9.2
-      watchpack: 2.8.0
+      watchpack: 2.8.1
       webpack: 5.113.0(webpack-cli@7.3.3)
-      webpack-cli: 7.3.3(js-yaml@5.6.0)(json5@2.2.3)(webpack@5.113.0)(webpack-dev-server@6.4.0)
+      webpack-cli: 7.3.3(js-yaml@5.6.0)(json5@2.2.3)(webpack@5.113.0)(webpack-dev-server@6.4.1)
       webpack-dev-middleware: 8.8.0(webpack@5.113.0(webpack-cli@7.3.3))
       ws: 8.23.3
     transitivePeerDependencies:
@@ -9354,8 +9354,8 @@ snapshots:
       minimizer-webpack-plugin: 5.16.2(clean-css@5.3.3)(html-minifier-terser@6.1.0)(uglify-js@3.19.3)(webpack@5.113.0(webpack-cli@7.3.3))
       schema-utils: 4.8.7(webpack@5.113.0(webpack-cli@7.3.3))
       tapable: 2.3.6
-      watchpack: 2.8.0
-      webpack-cli: 7.3.3(js-yaml@5.6.0)(json5@2.2.3)(webpack@5.113.0)(webpack-dev-server@6.4.0)
+      watchpack: 2.8.1
+      webpack-cli: 7.3.3(js-yaml@5.6.0)(json5@2.2.3)(webpack@5.113.0)(webpack-dev-server@6.4.1)
       webpack-sources: 3.8.0
     transitivePeerDependencies:
       - '@minify-html/node'
