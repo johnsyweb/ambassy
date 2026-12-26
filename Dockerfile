@@ -1,4 +1,4 @@
-FROM node:26-slim@sha256:a4efc90226635fd02bc899aef20884ba9ecf4c7cd4934c4f574b354bb23cd2cd AS build-stage
+FROM node:26-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e AS build-stage
 ARG AUBE_VERSION=1.40.0
 RUN apt-get update \
   && apt-get install -y curl ca-certificates \
