@@ -48,7 +48,7 @@ jobs:
 
   commitlint:
     runs-on: ubuntu-latest
-    if: github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
+    if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -74,8 +74,8 @@ jobs:
         if: github.event_name == 'pull_request'
         run: aube exec commitlint --from ${{ github.event.pull_request.base.sha }} --to ${{ github.event.pull_request.head.sha }} --verbose
 
-      - name: Validate push commit
-        if: github.event_name == 'push'
+      - name: Validate the latest commit
+        if: github.event_name != 'pull_request'
         run: aube exec commitlint --from HEAD~1 --to HEAD --verbose
 
   lint:
