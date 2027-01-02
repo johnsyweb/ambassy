@@ -25,7 +25,7 @@
     "ambassador"
   ],
   "author": "",
-  "license": "ISC",
+  "license": "MIT",
   "commitlint": {
     "extends": [
       "@commitlint/config-conventional"
